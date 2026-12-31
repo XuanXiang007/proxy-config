@@ -1,0 +1,810 @@
+name: 五地自动测速 · SS 落地
+desc: 与节点订阅覆写配合使用。启用后在 PROXY 选择 youtu。每 600 秒测试 42 条完整链路，含 2.5 倍线路。
+arguments-version: 1
+arguments:
+  server:
+    type: input
+    title: VPS 地址
+    required: true
+    description: 填写 IP 或域名，不加协议和端口
+  port:
+    type: input
+    title: Shadowsocks 端口
+    required: true
+    value-type: integer
+    minimum: 1
+    maximum: 65535
+  cipher:
+    type: select
+    title: 加密方式
+    required: true
+    options:
+      - value: aes-128-gcm
+        label: aes-128-gcm
+      - value: aes-192-gcm
+        label: aes-192-gcm
+      - value: aes-256-gcm
+        label: aes-256-gcm
+      - value: chacha20-ietf-poly1305
+        label: chacha20-ietf-poly1305
+      - value: xchacha20-ietf-poly1305
+        label: xchacha20-ietf-poly1305
+      - value: 2022-blake3-aes-128-gcm
+        label: 2022-blake3-aes-128-gcm
+      - value: 2022-blake3-aes-256-gcm
+        label: 2022-blake3-aes-256-gcm
+  password:
+    type: input
+    title: Shadowsocks 密码
+    required: true
+    description: 填写完整的 SS 密码，不是 SSH 密码。请勿分享。
+proxies:
+  - name: VPS · 高速隧道1x-香港04
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-香港04
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-香港01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-香港01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-香港02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-香港02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-香港03
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-香港03
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-香港04
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-香港04
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-香港05
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-香港05
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-香港06
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-香港06
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-香港07
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-香港07
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-香港01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-香港01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-香港02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-香港02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-香港03
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-香港03
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-香港05
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-香港05
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-香港06
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-香港06
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-香港07
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-香港07
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-新加坡01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-新加坡01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-新加坡02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-新加坡02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-新加坡03
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-新加坡03
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-新加坡04
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-新加坡04
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-新加坡01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-新加坡01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-新加坡02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-新加坡02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-新加坡03
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-新加坡03
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-新加坡04
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-新加坡04
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-台湾01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-台湾01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-台湾02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-台湾02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-台湾01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-台湾01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-台湾02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-台湾02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-日本01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-日本01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-日本02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-日本02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-日本03
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-日本03
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-日本04
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-日本04
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-日本01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-日本01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-日本02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-日本02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-日本03
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-日本03
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-日本04
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-日本04
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-美国01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-美国01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-美国02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-美国02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-美国03
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-美国03
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 专线2.5x-美国04
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 专线2.5x-美国04
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-美国01
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-美国01
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-美国02
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-美国02
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-美国03
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-美国03
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+  - name: VPS · 高速隧道1x-美国04
+    type: ss
+    server: '${args.server}'
+    port: '${args.port}'
+    cipher: '${args.cipher}'
+    password: '${args.password}'
+    udp: true
+    dialer-proxy: 入口 · 高速隧道1x-美国04
+    benchmark-url: http://www.gstatic.com/generate_204
+    benchmark-timeout: 5
+proxy-groups: #!replace
+  - name: 入口 · 高速隧道1x-香港04
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-香港04$
+  - name: 入口 · 专线2.5x-香港01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-香港01$
+  - name: 入口 · 专线2.5x-香港02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-香港02$
+  - name: 入口 · 专线2.5x-香港03
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-香港03$
+  - name: 入口 · 专线2.5x-香港04
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-香港04$
+  - name: 入口 · 专线2.5x-香港05
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-香港05$
+  - name: 入口 · 专线2.5x-香港06
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-香港06$
+  - name: 入口 · 专线2.5x-香港07
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-香港07$
+  - name: 入口 · 高速隧道1x-香港01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-香港01$
+  - name: 入口 · 高速隧道1x-香港02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-香港02$
+  - name: 入口 · 高速隧道1x-香港03
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-香港03$
+  - name: 入口 · 高速隧道1x-香港05
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-香港05$
+  - name: 入口 · 高速隧道1x-香港06
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-香港06$
+  - name: 入口 · 高速隧道1x-香港07
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-香港07$
+  - name: 入口 · 专线2.5x-新加坡01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-新加坡01$
+  - name: 入口 · 专线2.5x-新加坡02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-新加坡02$
+  - name: 入口 · 专线2.5x-新加坡03
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-新加坡03$
+  - name: 入口 · 专线2.5x-新加坡04
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-新加坡04$
+  - name: 入口 · 高速隧道1x-新加坡01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-新加坡01$
+  - name: 入口 · 高速隧道1x-新加坡02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-新加坡02$
+  - name: 入口 · 高速隧道1x-新加坡03
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-新加坡03$
+  - name: 入口 · 高速隧道1x-新加坡04
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-新加坡04$
+  - name: 入口 · 专线2.5x-台湾01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-台湾01$
+  - name: 入口 · 专线2.5x-台湾02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-台湾02$
+  - name: 入口 · 高速隧道1x-台湾01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-台湾01$
+  - name: 入口 · 高速隧道1x-台湾02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-台湾02$
+  - name: 入口 · 专线2.5x-日本01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-日本01$
+  - name: 入口 · 专线2.5x-日本02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-日本02$
+  - name: 入口 · 专线2.5x-日本03
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-日本03$
+  - name: 入口 · 专线2.5x-日本04
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-日本04$
+  - name: 入口 · 高速隧道1x-日本01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-日本01$
+  - name: 入口 · 高速隧道1x-日本02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-日本02$
+  - name: 入口 · 高速隧道1x-日本03
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-日本03$
+  - name: 入口 · 高速隧道1x-日本04
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-日本04$
+  - name: 入口 · 专线2.5x-美国01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-美国01$
+  - name: 入口 · 专线2.5x-美国02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-美国02$
+  - name: 入口 · 专线2.5x-美国03
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-美国03$
+  - name: 入口 · 专线2.5x-美国04
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^专线2[.]5[xX]-美国04$
+  - name: 入口 · 高速隧道1x-美国01
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-美国01$
+  - name: 入口 · 高速隧道1x-美国02
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-美国02$
+  - name: 入口 · 高速隧道1x-美国03
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-美国03$
+  - name: 入口 · 高速隧道1x-美国04
+    type: select
+    hidden: true
+    interval: -1
+    use:
+      - Youtu
+    filter: ^高速隧道1[xX]-美国04$
+  - name: youtu
+    type: url-test
+    proxies:
+      - VPS · 高速隧道1x-香港04
+      - VPS · 专线2.5x-香港01
+      - VPS · 专线2.5x-香港02
+      - VPS · 专线2.5x-香港03
+      - VPS · 专线2.5x-香港04
+      - VPS · 专线2.5x-香港05
+      - VPS · 专线2.5x-香港06
+      - VPS · 专线2.5x-香港07
+      - VPS · 高速隧道1x-香港01
+      - VPS · 高速隧道1x-香港02
+      - VPS · 高速隧道1x-香港03
+      - VPS · 高速隧道1x-香港05
+      - VPS · 高速隧道1x-香港06
+      - VPS · 高速隧道1x-香港07
+      - VPS · 专线2.5x-新加坡01
+      - VPS · 专线2.5x-新加坡02
+      - VPS · 专线2.5x-新加坡03
+      - VPS · 专线2.5x-新加坡04
+      - VPS · 高速隧道1x-新加坡01
+      - VPS · 高速隧道1x-新加坡02
+      - VPS · 高速隧道1x-新加坡03
+      - VPS · 高速隧道1x-新加坡04
+      - VPS · 专线2.5x-台湾01
+      - VPS · 专线2.5x-台湾02
+      - VPS · 高速隧道1x-台湾01
+      - VPS · 高速隧道1x-台湾02
+      - VPS · 专线2.5x-日本01
+      - VPS · 专线2.5x-日本02
+      - VPS · 专线2.5x-日本03
+      - VPS · 专线2.5x-日本04
+      - VPS · 高速隧道1x-日本01
+      - VPS · 高速隧道1x-日本02
+      - VPS · 高速隧道1x-日本03
+      - VPS · 高速隧道1x-日本04
+      - VPS · 专线2.5x-美国01
+      - VPS · 专线2.5x-美国02
+      - VPS · 专线2.5x-美国03
+      - VPS · 专线2.5x-美国04
+      - VPS · 高速隧道1x-美国01
+      - VPS · 高速隧道1x-美国02
+      - VPS · 高速隧道1x-美国03
+      - VPS · 高速隧道1x-美国04
+    interval: 600
+    tolerance: 100
+    lazy: false
+  - name: PROXY
+    type: select
+    proxies:
+      - youtu
+      - REJECT
+    interval: 600
