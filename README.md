@@ -1,6 +1,6 @@
 # Proxy Config · 代理配置
 
-适用于 iOS 的 Shadowrocket 和 Stash 绕过大陆配置。局域网和中国大陆流量优先直连，Google 走代理，未匹配的流量交给当前代理节点。两个客户端使用不同的规则库，个别网站的分流结果可能不同。
+适用于 iOS 的 Shadowrocket 和 Stash 绕过大陆配置。局域网和中国大陆流量优先直连，Google 走代理，未匹配的流量交给当前代理节点。两个客户端使用不同格式的规则库，个别网站的分流结果可能不同。
 
 ## 下载与更新
 
@@ -13,9 +13,27 @@
 
 ## Shadowrocket
 
-导入 INI 文件并选为当前配置，再选择已添加的代理节点。后续可通过文件中的 `update-url` 更新主配置。
+在「配置」中用上表的 Raw 地址导入并选用 `Bypass-China.ini`，将「全局路由」设为「配置」。首页选择哪个出口，规则中的 `PROXY` 就使用哪个出口。仅用单个节点时，在首页选中它即可。要全天保持连接，可在「设置 → 按需求连接 → 始终开启」中启用。这个开关需在每台设备上单独设置。
 
-局域网和 Apple 规则优先直连，随后依次判断 Google、中国大陆域名和已有目标 IP，最后走代理。外部规则来自 [blackmatrix7/ios_rule_script](https://github.com/blackmatrix7/ios_rule_script)，内容随上游更新。
+### 五地入口与固定 SS 出口
+
+1. 在首页添加机场订阅，把目标订阅的备注设为 `Airport`，与组名、节点名分别命名。已有订阅只需改备注，不用重新导入。打开配置内的代理分组 `youtu`，确认候选列表里只有香港、日本、新加坡、美国和台湾的机场节点。
+2. 在首页编辑本地 Shadowsocks 落地节点，点「代理通过」，选择 `youtu` 并保存。回到首页，**选中 SS 落地节点**。分流规则保持 `PROXY`，直接指定 `youtu` 会跳过落地节点。
+3. 连接后访问一个走代理的 IP 查询网站，核对显示的出口是 VPS。再查看代理日志，并在切换入口后确认出口没有改变。
+
+`youtu` 按节点名称筛选，订阅更新后无需逐个改节点名。以 `http://www.gstatic.com/generate_204` 测试机场入口，周期 600 秒，超时 5 秒，切换容差 100 毫秒。测的是各入口到测试站的延迟，没有逐一比较每个入口经 VPS 的总延迟。iOS 后台执行时间可能有偏差。
+
+### 分流与 DNS
+
+- 以 [v2rayN 7.25.6 绕过大陆](https://github.com/2dust/v2rayN/blob/7.25.6/v2rayN/ServiceLib/Sample/custom_routing_white) 为参照。拦截所有 UDP 443，TCP 443 正常。Google 与大陆清单重叠的域名优先代理，局域网、指定的中国公共 DNS 目标、大陆域名和已知大陆 IP 直连，其余走当前代理。Apple 服务按同一套规则判断。
+- 私有域名与大陆域名引用 [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) 的 `private.txt` 和 `direct.txt`。Google 优先项、私有地址和公共 DNS 例外写在主配置里。大陆 IP 使用小火箭的 GeoIP 库，`no-resolve` 避免为判断 IP 归属额外解析域名。两个客户端的规则格式、正则支持和 IP 库有差异。
+- `always-real-ip = *` 用于让 TUN 接管的查询返回真实地址。默认 DoH 使用 Cloudflare，备用为 Google，均设置 `#proxy`。命中直连域名规则的查询以及代理节点主机名查询单独使用阿里 DoH（`223.5.5.5`），节点解析无需先连上代理。代理请求也可能由远端直接解析。
+- `hijack-dns` 接管列出的公共 DNS 地址的 53 端口查询。应用自带的加密 DNS 不在此范围内。可临时开启「数据」下的代理和 DNS 日志核对命中规则与查询结果，检查完关闭日志。
+- 延续原配置，关闭 IPv6。节点不支持 UDP 时拒绝相应请求。开启 `close-if-proxy-chain-missing` 后，中转节点丢失时拒绝连接，避免直接连接落地节点。节点超时和手动改选出口仍需单独检查。
+
+### 后续更新
+
+「更新配置」会用远程文件覆盖本地对该文件的修改。更新前先备份自行添加的规则或分组。首页的机场订阅与 SS 节点单独保存，切勿把订阅地址、服务器地址或密码写进公开配置。仅刷新规则集时使用「编译配置」。
 
 ## Stash
 
@@ -50,38 +68,3 @@
 | IP 判断 | `no-resolve` 只检查已有 IP，避免为判断归属额外解析域名 |
 
 [Stash 覆写说明](https://stash.wiki/configuration/override) · [Stash DNS 说明](https://stash.wiki/features/dns-server)
-
-## Shadowrocket 字段参考
-
-### General 字段
-
-| 字段 | 作用 |
-| --- | --- |
-| `block-quic = all-proxy` | 阻断走代理路径的 QUIC，促使适用连接回落到 TCP。不是全局阻断所有 UDP。 |
-| `ipv6 = false` | 禁用 IPv6。 |
-| `prefer-ipv6 = false` | 不优先选择 IPv6。与禁用 IPv6 的方向一致。 |
-| `udp-policy-not-supported-behaviour = REJECT` | 节点不支持 UDP 时拒绝对应请求，避免隐式回退。 |
-| `dns-server` | 默认解析服务。Cloudflare DoH，`#proxy` 表示经代理访问。 |
-| `direct-dns-server` | 直连流量的解析服务。当前为腾讯 DNS `119.29.29.29`。 |
-| `proxy-dns-server` | 代理节点主机名的解析服务。当前也使用 `119.29.29.29`。 |
-| `fallback-dns-server` | 默认 DNS 不可用时的备用服务。Google DoH，经代理访问。 |
-| `dns-fallback-system = false` | 关闭向系统 DNS 的备用回退。 |
-| `dns-direct-system = false` | 直连域名不采用系统 DNS。 |
-| `dns-direct-fallback-proxy = false` | 直连解析失败时不改用代理解析。 |
-| `hijack-dns` | 接管发往列出的 Google/Cloudflare 公共 DNS 地址的 53 端口查询。并非拦截一切 DNS 协议。 |
-| `update-url` | Shadowrocket 主配置更新地址，已改为新的 `Bypass-China.ini` 路径。 |
-
-### Rule 字段
-
-| 规则 | 作用 |
-| --- | --- |
-| `RULE-SET / Lan` | 局域网规则集，`DIRECT` 直连。 |
-| `DOMAIN-SET / Apple` | Apple 域名清单，`DIRECT` 直连。 |
-| `RULE-SET / Apple` | Apple 补充规则集，`DIRECT` 直连。 |
-| `RULE-SET / Google` | Google 规则集，交给 `PROXY`。 |
-| `DOMAIN-SET / ChinaMaxNoIP` | 中国大陆域名清单，`DIRECT` 直连。 |
-| `RULE-SET / ChinaMaxNoIP` | 中国大陆补充规则集，`DIRECT` 直连。 |
-| `GEOIP,CN,DIRECT,no-resolve` | 已知目标 IP 属于中国大陆时直连。`no-resolve` 不为该规则单独解析域名。 |
-| `FINAL,PROXY` | 最后兜底。未命中的流量代理。 |
-
-`DOMAIN-SET` 用于域名清单，`RULE-SET` 用于规则清单。`DIRECT` 表示直连，`PROXY` 由 Shadowrocket 当前代理策略负责。先匹配的规则优先执行。
