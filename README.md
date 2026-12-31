@@ -41,6 +41,8 @@
 
 参考 [v2rayN 的绕过大陆规则](https://github.com/2dust/v2rayN/blob/7.25.6/v2rayN/ServiceLib/Sample/custom_routing_white)。[Google 域名](https://github.com/lyl2dora/surge-geosite/blob/domain-set/geosite-google.list)优先走代理，避免 `google.cn` 被大陆直连规则抢先匹配。[局域网域名和大陆域名](https://github.com/Loyalsoldier/surge-rules)、[局域网地址](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket/Lan)和已知大陆 IP 直连，其余走首页选中的代理。
 
+小火箭配置额外将 [Apple 域名集](https://github.com/lyl2dora/surge-geosite/blob/domain-set/geosite-apple.list) 和 `17.0.0.0/8` 设为直连，方便 iCloud 同步和上传。第三方存储地址若未命中这些规则，仍按后续规则分流。
+
 公共 DNS 目标也按上面的规则分流。小火箭使用自己的 GeoIP 库，个别 IP 的归属可能与 v2rayN 不同。`no-resolve` 避免为匹配 IP 额外查 DNS。局域网规则集包含 `198.18.0.0/15`，配置未将它排除在 TUN 之外。
 
 保留 IPv4 设置。`block-quic = all-proxy` 只对代理连接拦截 UDP 443，直连仍可用 HTTP/3。
