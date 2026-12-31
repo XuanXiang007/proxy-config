@@ -8,8 +8,8 @@
 
 | 客户端 | 主配置 | 更新地址 |
 | --- | --- | --- |
-| Shadowrocket | [Bypass-China.ini](./Bypass-China.ini) | [Raw](https://raw.githubusercontent.com/XuanXiang007/shadowrocket-config/main/Bypass-China.ini) |
-| Stash 5.1+ | [Bypass-China-Stash.yaml](./Bypass-China-Stash.yaml) | [Raw](https://raw.githubusercontent.com/XuanXiang007/shadowrocket-config/main/Bypass-China-Stash.yaml) |
+| Shadowrocket | [Bypass-China.ini](./Bypass-China.ini) | [Raw](https://raw.githubusercontent.com/XuanXiang007/proxy-config/main/Bypass-China.ini) |
+| Stash 5.1+ | [Bypass-China-Stash.yaml](./Bypass-China-Stash.yaml) | [Raw](https://raw.githubusercontent.com/XuanXiang007/proxy-config/main/Bypass-China-Stash.yaml) |
 
 ## Shadowrocket
 
