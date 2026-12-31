@@ -37,9 +37,11 @@
 
 ### 网站分流
 
-- 参考 [v2rayN 7.25.6 绕过大陆](https://github.com/2dust/v2rayN/blob/7.25.6/v2rayN/ServiceLib/Sample/custom_routing_white)。Google 优先代理，局域网、中国公共 DNS 目标、大陆域名及已知大陆 IP 直连，其余走首页出口。Apple 按具体域名判断。
-- 域名表使用 [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) 的 `private.txt` 和 `direct.txt`。Google 优先项、私有地址和公共 DNS 例外写在主配置中。小火箭使用自己的 GeoIP 库，`no-resolve` 避免为了匹配 IP 规则额外查 DNS。不同客户端的 IP 库和正则支持有差异。
-- `block-quic = all-proxy` 只对代理连接拦截 UDP 443，直连可用 HTTP/3。v2rayN 参考配置会拦截所有 UDP 443。保留原有 IPv4 设置，不把常用作虚拟地址池的 `198.18.0.0/15` 当作局域网直连段。
+参考 [v2rayN 的绕过大陆规则](https://github.com/2dust/v2rayN/blob/7.25.6/v2rayN/ServiceLib/Sample/custom_routing_white)。[Google 域名](https://github.com/lyl2dora/surge-geosite/blob/domain-set/geosite-google.list)优先走代理，避免 `google.cn` 被大陆直连规则抢先匹配。[局域网域名和大陆域名](https://github.com/Loyalsoldier/surge-rules)、[局域网地址](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Shadowrocket/Lan)和已知大陆 IP 直连，其余走首页选中的代理。
+
+公共 DNS 目标也按上面的规则分流。小火箭使用自己的 GeoIP 库，个别 IP 的归属可能与 v2rayN 不同。`no-resolve` 避免为匹配 IP 额外查 DNS。局域网规则集包含 `198.18.0.0/15`，配置未将它排除在 TUN 之外。
+
+保留 IPv4 设置。`block-quic = all-proxy` 只对代理连接拦截 UDP 443，直连仍可用 HTTP/3。
 
 ### DNS
 
