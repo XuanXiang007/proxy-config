@@ -10,3 +10,6 @@ arguments:
 proxy-providers:
   Youtu:
     url: '${args.subscription_url}'
+    headers:
+      User-Agent: 'clash.meta'
+    interval: 86400
