@@ -20,11 +20,13 @@
 ## Stash
 
 1. 在配置列表中选择「从 URL 下载」，粘贴 Stash 的 Raw 链接。
-2. 启用本地订阅覆写，设置 `proxy-providers.Youtu.url`。公开文件中的 `example.invalid` 仅作占位，无法获取节点。
+2. 在「覆写」中从 URL 导入 [节点订阅](https://raw.githubusercontent.com/XuanXiang007/proxy-config/main/Subscription.stoverride)，安装时在「机场订阅链接」填入完整订阅地址，保存并启用。若已启用旧版私人覆写，请先停用旧版。
 3. 更新代理集，在 `PROXY` 中手动选择节点。初始选项 `REJECT` 会拒绝需要代理的连接。
 4. 如需全天连接，在 Stash 中开启「保持运行」。
 
 主配置控制 DNS 和分流，远程代理集只提供节点，每 24 小时检查更新。请勿提交含真实订阅地址的配置或覆写文件。
+
+更换订阅时打开「节点订阅」→「参数」，修改后点「保存并应用」。[覆写模板](./Subscription.stoverride) 只修改代理集的 URL，主配置中的 `example.invalid` 为占位地址。每台设备单独填写参数。
 
 ### 分流与 DNS
 
