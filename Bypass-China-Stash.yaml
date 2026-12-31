@@ -1,18 +1,10 @@
-# Stash iOS 5.1+ | 优兔 | 参照官方移动端建议编写的个人配置
+# Stash iOS 5.1+ | 参照官方移动端建议编写的个人配置
 # 全天连接请在 Stash 中打开「保持运行」。
 # 分流参考 v2rayN 7.25.6 的 V4 绕过大陆，保留 iOS 局域网发现。
-# 请先在 Stash 启用本地订阅覆写，替换下方占位 URL。首次更新代理集后，在 PROXY 手选节点。
+# 节点由订阅覆写提供。首次更新代理集后，在 PROXY 手选节点。
 mode: rule
 log-level: warning
 allow-lan: false
-
-# 仅获取节点，每天更新一次。保留订阅提供的节点 TLS 设置。
-proxy-providers:
-  Youtu:
-    url: 'https://example.invalid/subscription'
-    headers:
-      User-Agent: 'clash.meta'
-    interval: 86400
 
 # 首项保留 REJECT，避免无可选节点时意外使用 DIRECT。手选节点，不自动换区。
 proxy-groups:
@@ -20,8 +12,7 @@ proxy-groups:
     type: select
     proxies:
       - REJECT
-    use:
-      - Youtu
+    include-all-providers: true
     exclude-filter: '剩余流量|距离下次重置|套餐到期|官网|^DIRECT$|^[A-Za-z0-9.-]+\.[A-Za-z]{2,}$'
 
 # 使用 Stash 默认 Fake IP。局域网和下列兼容性例外返回真实地址。
